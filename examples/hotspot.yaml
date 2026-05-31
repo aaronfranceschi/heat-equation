@@ -1,0 +1,42 @@
+simulation:
+  width: 1.0
+  height: 1.0
+  nx: 100
+  ny: 100
+  dt: 0.00001
+  total_time: 0.015
+  alpha: 0.01
+
+solver:
+  method: explicit
+
+initial_condition:
+  type: hotspot
+  x: 0.5
+  y: 0.5
+  temperature: 100
+  radius: 0.08
+  background_temperature: 0
+
+boundary_conditions:
+  left:
+    type: dirichlet
+    value: 0
+  right:
+    type: dirichlet
+    value: 0
+  top:
+    type: dirichlet
+    value: 0
+  bottom:
+    type: dirichlet
+    value: 0
+
+output:
+  directory: outputs/run_hotspot
+  save_final_image: true
+  save_animation: true
+  save_data: true
+  animation_format: gif
+  frame_interval: 30
+  frame_skip: 10

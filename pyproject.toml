@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heat2d-solver"
+version = "0.1.0"
+description = "Production-level 2D heat equation solver using finite difference methods"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "heat2d-solver contributors" }]
+keywords = ["heat-equation", "finite-difference", "scientific-computing", "simulation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "typer>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "httpx>=0.25"]
+web = ["fastapi>=0.109", "uvicorn[standard]>=0.27"]
+implicit = ["scipy>=1.10"]
+numba = ["numba>=0.58"]
+
+[project.scripts]
+heat2d = "heat2d_solver.cli:app"
+heat2d-web = "heat2d_solver.web_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["heat2d_solver*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

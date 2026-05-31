@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Heat Equation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-brand">
+          <div class="logo" aria-hidden="true">🔥</div>
+          <div>
+            <h1>2D Heat Equation</h1>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <aside class="panel controls-panel">
+          <h2 class="panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" /><circle cx="8" cy="6" r="2" fill="white" />
+              <line x1="4" y1="12" x2="20" y2="12" /><circle cx="14" cy="12" r="2" fill="white" />
+              <line x1="4" y1="18" x2="20" y2="18" /><circle cx="10" cy="18" r="2" fill="white" />
+            </svg>
+            Simulation Controls
+          </h2>
+          <div id="controls-root" class="controls"></div>
+          <button type="button" id="btn-run" class="btn-run">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8,5 19,12 8,19" /></svg>
+            Run Simulation
+          </button>
+        </aside>
+
+        <section class="panel viz-panel">
+          <h2 class="panel-title">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8,5 19,12 8,19" /></svg>
+            Heat Diffusion Animation
+          </h2>
+
+          <div class="viz-frame">
+            <div class="heatmap-wrap">
+              <canvas id="heatmap"></canvas>
+              <div class="viz-readouts">
+                <span id="grid-readout" class="viz-badge">—</span>
+                <span id="temp-readout" class="viz-badge">Temperature —°C</span>
+              </div>
+            </div>
+            <div class="colorbar-wrap">
+              <div class="colorbar-inner">
+                <div class="colorbar-gradient" aria-hidden="true"></div>
+                <div class="colorbar-ticks">
+                  <span id="tick-100">160</span>
+                  <span id="tick-75">120</span>
+                  <span id="tick-50">80</span>
+                  <span id="tick-25">40</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="playback">
+            <span id="time-readout" class="time-readout">0.0/0.0s</span>
+            <input type="range" id="timeline" class="timeline-slider" min="0" max="0" value="0" />
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="loading" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <span>Running simulation…</span>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/js/app.js?v=15" type="module"></script>
+  </body>
+</html>

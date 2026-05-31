@@ -1,0 +1,42 @@
+simulation:
+  width: 1.0
+  height: 1.0
+  nx: 150
+  ny: 150
+  dt: 0.00001
+  total_time: 0.02
+  alpha: 0.01
+
+solver:
+  method: explicit
+
+initial_condition:
+  type: gaussian
+  center_x: 0.5
+  center_y: 0.5
+  peak_temperature: 100
+  sigma: 0.06
+  background_temperature: 0
+
+boundary_conditions:
+  left:
+    type: dirichlet
+    value: 0
+  right:
+    type: dirichlet
+    value: 0
+  top:
+    type: dirichlet
+    value: 0
+  bottom:
+    type: dirichlet
+    value: 0
+
+output:
+  directory: outputs/run_gaussian
+  save_final_image: true
+  save_animation: true
+  save_data: true
+  animation_format: gif
+  frame_interval: 30
+  frame_skip: 5
